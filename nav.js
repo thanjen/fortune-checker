@@ -230,8 +230,24 @@
   // ============================================================
   // 実行
   // ============================================================
+  // ============================================================
+  // noteへのクリックをGA4に記録（イベント名: note_click）
+  // ============================================================
+  function trackNoteClicks() {
+    document.addEventListener('click', function (e) {
+      const a = e.target.closest && e.target.closest('a[href*="note.com/"]');
+      if (!a || typeof gtag !== 'function') return;
+      gtag('event', 'note_click', {
+        link_url: a.href,
+        page_path: location.pathname,
+        link_text: (a.textContent || '').trim().slice(0, 50),
+      });
+    }, true);
+  }
+
   function init() {
     injectStyles();
+    trackNoteClicks();
     insertHeader();
     insertAds();
     updateFooter();

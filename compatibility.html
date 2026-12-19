@@ -298,6 +298,11 @@
     background:rgba(255,255,255,0.5); border-radius:8px; padding:0.75rem 1rem;
   }
 
+  .note-cta { margin-top: 1.5rem; padding: 1rem; border: 0.5px solid var(--gold); border-radius: 12px; background: rgba(201,168,76,0.06); text-align: center; }
+  .note-cta-title { font-family: 'Shippori Mincho', serif; font-size: 0.95rem; font-weight: 600; margin-bottom: 0.3rem; }
+  .note-cta-desc { font-size: 0.78rem; color: var(--muted); line-height: 1.7; }
+  .note-cta .star-cta-grid { margin-top: 0.75rem; }
+  .note-cta-btn { display: block; padding: 0.8rem 0.5rem; border-radius: 10px; background: rgba(201,168,76,0.15); border: 0.5px solid var(--gold); color: var(--ink); text-decoration: none; font-size: 0.8rem; }
   /* 特徴ページ誘導（stars/）*/
   .star-cta-grid {
     display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-top: 1.5rem;
@@ -589,6 +594,16 @@
       </a>
     </div>
 
+    <!-- note詳細鑑定への誘導 -->
+    <div class="note-cta">
+      <p class="note-cta-title">それぞれの詳細鑑定（note・各500円）</p>
+      <p class="note-cta-desc">仕事・恋愛・金運・人間関係まで、組み合わせごとに約6,000字で読み解いています。</p>
+      <div class="star-cta-grid">
+        <a href="#" id="note-my-link" class="note-cta-btn" target="_blank" rel="noopener noreferrer">📖 あなたの詳細鑑定</a>
+        <a href="#" id="note-target-link" class="note-cta-btn" target="_blank" rel="noopener noreferrer">📖 相手の詳細鑑定</a>
+      </div>
+    </div>
+
     <button class="retry-btn" onclick="resetDiagnosis()">🔄 もう一度診断する</button>
     <p class="back-link"><a href="/">← 個人診断はこちら</a></p>
   </div>
@@ -607,6 +622,7 @@
 </div>
 
 <script src="/nav.js"></script>
+<script src="/note-links.js"></script>
 
 <script>
 // ============================================================
@@ -838,6 +854,11 @@ function showResult({ myName, myStarIdx, myJikkanIdx, targetName, targetStarIdx,
   document.getElementById('star-target-link').href = targetStarUrl;
   document.getElementById('star-my-text').textContent     = myStarName + 'の特徴を見る →';
   document.getElementById('star-target-text').textContent = targetStarName + 'の特徴を見る →';
+
+  // note詳細鑑定へのリンク
+  const noteUrls = window.NOTE_ARTICLE_URLS || {};
+  document.getElementById('note-my-link').href     = noteUrls[STAR_CODES[myStarIdx] + '-' + myJikkanCode] || 'https://note.com/by_nature';
+  document.getElementById('note-target-link').href = noteUrls[STAR_CODES[targetStarIdx] + '-' + targetJikkanCode] || 'https://note.com/by_nature';
 
   showPage('page-result');
 }

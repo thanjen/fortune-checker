@@ -118,6 +118,11 @@
   .note-link-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(201,168,76,0.35); }
   .note-link-sub { display: block; padding: 0.7rem 1.25rem; background: rgba(201,168,76,0.08); border: 0.5px solid var(--border); border-radius: 10px; color: var(--ink); text-decoration: none; font-size: 0.8rem; letter-spacing: 0.08em; text-align: center; transition: all 0.2s; margin-bottom: 0.75rem; }
   .note-link-sub:hover { border-color: var(--gold); }
+  .combo-preview { text-align: left; font-size: 0.85rem; line-height: 1.9; background: rgba(255,255,255,0.5); border-radius: 10px; padding: 0.9rem 1rem; margin: 0 0 1rem; }
+  .paid-box { text-align: left; border: 0.5px solid var(--gold); border-radius: 12px; padding: 1rem 1.1rem 0.4rem; margin: 0.75rem 0; background: rgba(201,168,76,0.06); }
+  .paid-title { font-family: 'Shippori Mincho', serif; font-size: 0.95rem; font-weight: 600; margin-bottom: 0.5rem; }
+  .paid-list { font-size: 0.82rem; line-height: 1.8; padding-left: 1.2rem; margin-bottom: 0.4rem; }
+  .paid-meta { font-size: 0.78rem; color: var(--muted); margin-bottom: 0.6rem; }
   .register-no { font-size: 0.72rem; color: var(--muted); margin-top: 0.75rem; letter-spacing: 0.1em; text-align: center; }
   footer { text-align: center; margin-top: 3rem; padding-top: 2rem; border-top: 0.5px solid var(--border); }
   .footer-nav { display: flex; justify-content: center; gap: 1.25rem; margin-bottom: 0.75rem; flex-wrap: wrap; }
@@ -146,7 +151,7 @@
     <p class="subtitle">九星気学 × 四柱推命</p>
     <div class="divider"></div>
     <p style="font-size:0.82rem;color:var(--muted);line-height:1.8;">
-      生年月日と性別から、あなたの<br>「本命星」と「日干」を導き出します。
+      生年月日だけで、あなたの<br>「本命星」と「日干」を導き出します。
     </p>
   </header>
 
@@ -156,8 +161,8 @@
     <div class="card">
       <div class="section-title">基本情報</div>
       <div class="field">
-        <label>お名前（ニックネームでも）<span class="required">*</span></label>
-        <input type="text" id="name" placeholder="例：ラッコ太郎" required>
+        <label>お名前（ニックネームでも・任意）</label>
+        <input type="text" id="name" placeholder="例：ラッコ太郎">
       </div>
       <div class="grid2">
         <div class="field">
@@ -165,8 +170,8 @@
           <input type="date" id="birthdate" required>
         </div>
         <div class="field">
-          <label>性別<span class="required">*</span></label>
-          <select id="gender" required>
+          <label>性別（任意）</label>
+          <select id="gender">
             <option value="">選択してください</option>
             <option value="男性">男性</option>
             <option value="女性">女性</option>
@@ -267,10 +272,21 @@
       <p class="result-main" id="result-text"></p>
       <span class="result-code" id="result-code"></span>
       <p class="result-msg" id="result-msg"></p>
+      <div class="combo-preview" id="combo-preview" hidden></div>
       <button onclick="goToStarPage()" class="note-link-primary">🌟 あなたの特徴はこちら</button>
-      <a href="#" class="note-link-sub" id="note-article-link" target="_blank" rel="noopener noreferrer">
-        📖 もっと詳しく有料記事でみる
-      </a>
+      <div class="paid-box">
+        <p class="paid-title" id="paid-title">この組み合わせだけの詳細鑑定（note）</p>
+        <ul class="paid-list">
+          <li>向いている仕事・働き方</li>
+          <li>恋愛傾向と相性の良いタイプ</li>
+          <li>金運・お金との付き合い方</li>
+          <li>人間関係・開運アドバイス</li>
+        </ul>
+        <p class="paid-meta">約6,000字・500円</p>
+        <a href="#" class="note-link-sub" id="note-article-link" target="_blank" rel="noopener noreferrer">
+          📖 noteで詳細鑑定を読む
+        </a>
+      </div>
       <p class="register-no" id="register-no"></p>
     </div>
 
@@ -286,6 +302,7 @@
 </div>
 
 <script src="/nav.js"></script>
+<script src="/note-links.js"></script>
 <script>
 const starsEl = document.getElementById('stars');
 for (let i = 0; i < 40; i++) {
@@ -310,54 +327,7 @@ const STAR_PAGE_URLS = {
   '九紫火星': '/stars/kyushi.html',
 };
 
-// note個別記事URL（90パターン：星コード-日干コード）
-const NOTE_ARTICLE_URLS = {
-  'A-01':'https://note.com/by_nature/n/ndf642bfe80ea','A-02':'https://note.com/by_nature/n/n204f151d1672',
-  'A-03':'https://note.com/by_nature/n/na8c7f24d68da','A-04':'https://note.com/by_nature/n/ncaac56f8d4d3',
-  'A-05':'https://note.com/by_nature/n/n6efbf7b60d2e','A-06':'https://note.com/by_nature/n/nd6dea2c22404',
-  'A-07':'https://note.com/by_nature/n/n4b8ee0208225','A-08':'https://note.com/by_nature/n/n54b8930629bc',
-  'A-09':'https://note.com/by_nature/n/n0c5660073722','A-10':'https://note.com/by_nature/n/na35ae88c3a6e',
-  'B-01':'https://note.com/by_nature/n/n5d6a53d038be','B-02':'https://note.com/by_nature/n/nf29b98a45bd1',
-  'B-03':'https://note.com/by_nature/n/n2818038b7e25','B-04':'https://note.com/by_nature/n/n45621587f04f',
-  'B-05':'https://note.com/by_nature/n/n08ff0c477f23','B-06':'https://note.com/by_nature/n/n7a182c37f012',
-  'B-07':'https://note.com/by_nature/n/n3c82d89b303e','B-08':'https://note.com/by_nature/n/n2a129613bdbd',
-  'B-09':'https://note.com/by_nature/n/n589af3b8b19a','B-10':'https://note.com/by_nature/n/n039328783b89',
-  'C-01':'https://note.com/by_nature/n/nc25a5823cdf1','C-02':'https://note.com/by_nature/n/n6780080c652d',
-  'C-03':'https://note.com/by_nature/n/n3cb30d58b396','C-04':'https://note.com/by_nature/n/n8af3a92b84dc',
-  'C-05':'https://note.com/by_nature/n/n59069051e91f','C-06':'https://note.com/by_nature/n/n236d014350b9',
-  'C-07':'https://note.com/by_nature/n/nead7dcb8ce75','C-08':'https://note.com/by_nature/n/n497cc6a91c1b',
-  'C-09':'https://note.com/by_nature/n/nebd7169d84bc','C-10':'https://note.com/by_nature/n/n14cb3846d7a2',
-  'D-01':'https://note.com/by_nature/n/n8d0fdefa6a08','D-02':'https://note.com/by_nature/n/ne7cb8ff2b665',
-  'D-03':'https://note.com/by_nature/n/n56da01d7c394','D-04':'https://note.com/by_nature/n/n31f247dc8f30',
-  'D-05':'https://note.com/by_nature/n/n7bd56a36cfc6','D-06':'https://note.com/by_nature/n/n7d565031b1e9',
-  'D-07':'https://note.com/by_nature/n/n51575b555de9','D-08':'https://note.com/by_nature/n/n09598efdfcfe',
-  'D-09':'https://note.com/by_nature/n/naf0d71cd2a3e','D-10':'https://note.com/by_nature/n/nacbaa521477d',
-  'E-01':'https://note.com/by_nature/n/n7822862e4bfe','E-02':'https://note.com/by_nature/n/n33d59b8d3844',
-  'E-03':'https://note.com/by_nature/n/n079567aeb44a','E-04':'https://note.com/by_nature/n/na274c0a22047',
-  'E-05':'https://note.com/by_nature/n/nd22cb2c1c868','E-06':'https://note.com/by_nature/n/ndf1a029a1b67',
-  'E-07':'https://note.com/by_nature/n/nd004a6799f34','E-08':'https://note.com/by_nature/n/nf76916556b7f',
-  'E-09':'https://note.com/by_nature/n/n56ea1cfb1e92','E-10':'https://note.com/by_nature/n/nafb7c839fff5',
-  'F-01':'https://note.com/by_nature/n/n6d4311cc4eb2','F-02':'https://note.com/by_nature/n/n3b810e8db4f1',
-  'F-03':'https://note.com/by_nature/n/n1925766c4d7d','F-04':'https://note.com/by_nature/n/n7ac305991003',
-  'F-05':'https://note.com/by_nature/n/n36a7783e2e9c','F-06':'https://note.com/by_nature/n/nccb6a4725966',
-  'F-07':'https://note.com/by_nature/n/nf9757fa87d8b','F-08':'https://note.com/by_nature/n/n73444235e368',
-  'F-09':'https://note.com/by_nature/n/nccad5db057f0','F-10':'https://note.com/by_nature/n/n13cbd3956596',
-  'G-01':'https://note.com/by_nature/n/n81f791b569d2','G-02':'https://note.com/by_nature/n/n25eea0a67d0f',
-  'G-03':'https://note.com/by_nature/n/n5c2008079e2f','G-04':'https://note.com/by_nature/n/n81c5445ae62a',
-  'G-05':'https://note.com/by_nature/n/n0dc1d2e7a8c2','G-06':'https://note.com/by_nature/n/n55b34667c871',
-  'G-07':'https://note.com/by_nature/n/n94263f48d45a','G-08':'https://note.com/by_nature/n/nf8feaa916fe5',
-  'G-09':'https://note.com/by_nature/n/nd75768e24cd4','G-10':'https://note.com/by_nature/n/nfa09d0856a45',
-  'H-01':'https://note.com/by_nature/n/n756fe8fbb0ab','H-02':'https://note.com/by_nature/n/n145a0b30045',
-  'H-03':'https://note.com/by_nature/n/nbeb3bd5bfb49','H-04':'https://note.com/by_nature/n/n71bc6fa10b9d',
-  'H-05':'https://note.com/by_nature/n/na5cd8e3d3dc5','H-06':'https://note.com/by_nature/n/nba938c43b31a',
-  'H-07':'https://note.com/by_nature/n/n73f7d6492f27','H-08':'https://note.com/by_nature/n/nc70c7e974316',
-  'H-09':'https://note.com/by_nature/n/nd8f6346ab748','H-10':'https://note.com/by_nature/n/n25700d484a9e',
-  'I-01':'https://note.com/by_nature/n/n01a01c404edc','I-02':'https://note.com/by_nature/n/nba145e566460',
-  'I-03':'https://note.com/by_nature/n/needf870597ad','I-04':'https://note.com/by_nature/n/n27900f743146',
-  'I-05':'https://note.com/by_nature/n/n1841da2c0972','I-06':'https://note.com/by_nature/n/n94c50bf4c502',
-  'I-07':'https://note.com/by_nature/n/n0d2238d49dfb','I-08':'https://note.com/by_nature/n/n1781b10179dc',
-  'I-09':'https://note.com/by_nature/n/n589f5d71819d','I-10':'https://note.com/by_nature/n/nc1eccdb7c9b9',
-};
+// note個別記事URL（90パターン）は /note-links.js の NOTE_ARTICLE_URLS を使う
 
 let currentKyuseiName = '';
 let currentDiagCode = '';
@@ -479,6 +449,16 @@ document.getElementById('form').addEventListener('submit', (e) => {
     // 有料記事リンクをセット（別タブ）
     const noteUrl = NOTE_ARTICLE_URLS[diagCode] || 'https://note.com/by_nature';
     document.getElementById('note-article-link').href = noteUrl;
+    document.getElementById('paid-title').textContent = `${kyusei.name}×${jikkan.name}だけの詳細鑑定（note）`;
+    // 星ページから、この組み合わせの説明文を読み込んで表示
+    fetch(STAR_PAGE_URLS[kyusei.name]).then(r => r.text()).then(html => {
+      const doc = new DOMParser().parseFromString(html, 'text/html');
+      const body = doc.querySelector(`#combo-${jikkan.code} .combo-body`);
+      if (!body) return;
+      const box = document.getElementById('combo-preview');
+      box.innerHTML = body.innerHTML;
+      box.hidden = false;
+    }).catch(() => {});
   }
 
   window.gasCallback = function(json) {
