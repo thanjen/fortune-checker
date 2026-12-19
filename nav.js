@@ -179,7 +179,7 @@
     const adSection = document.createElement('div');
     adSection.className = 'nav-ad-section';
     adSection.innerHTML = `
-      <div class="nav-ad-title">✦ 開運アイテム ✦</div>
+      <div class="nav-ad-title">広告</div>
 
       <!-- AdSense -->
       <div class="nav-adsense-wrap">
