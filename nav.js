@@ -176,6 +176,10 @@
     const footer = document.querySelector('footer');
     if (!footer) return;
 
+    // 本文の少ないページ（お問い合わせ・記事リンク一覧）には広告を出さない
+    const NO_AD_PATHS = ['/contact.html', '/contact', '/fortunes.html', '/fortunes'];
+    if (NO_AD_PATHS.includes(currentPath)) return;
+
     const adSection = document.createElement('div');
     adSection.className = 'nav-ad-section';
     adSection.innerHTML = `
